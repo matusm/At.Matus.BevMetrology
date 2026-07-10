@@ -86,12 +86,15 @@ namespace At.Matus.BevMetrology
             return spectrum;
         }
 
-        public static SpectralQuantity FromCieIlluminantD65()
+        public static SpectralQuantity Multiply(SpectralQuantity x1, SpectralQuantity x2)
         {
-            SpectralQuantity spectrum = new SpectralQuantity("CIE Illuminant D65");
-            for (int l = 300; l <= 830; l++)
+            SpectralQuantity spectrum = new SpectralQuantity("x1 * x2");
+            int minWavelength = (int)Math.Max(x1.MinWavelength, x2.MinWavelength);
+            int maxWavelength = (int)Math.Min(x1.MaxWavelength, x2.MaxWavelength);
+            for (int l = minWavelength; l <= maxWavelength; l++)
             {
-                spectrum.AddValue(new SpectralQuantityValue((double)l, BevCie.CieIlluminantD65(l)));
+                double value = x1.GetValueFor(l) * x2.GetValueFor(l);
+                spectrum.AddValue(new SpectralQuantityValue((double)l, value));
             }
             return spectrum;
         }
@@ -102,6 +105,17 @@ namespace At.Matus.BevMetrology
             for (int l = 300; l <= 830; l++)
             {
                 spectrum.AddValue(new SpectralQuantityValue((double)l, BevCie.CieIlluminantD50(l)));
+            }
+            return spectrum;
+        }
+
+        public static SpectralQuantity FromPlanck(double temperature, double scalingWavelength)
+        {
+            SpectralQuantity spectrum = new SpectralQuantity($"Planck spectrum (T={temperature} K)");
+            double a = 1.0 / BevCie.LPlanck(temperature, scalingWavelength);
+            for (int l = 300; l <= 830; l++)
+            {
+                spectrum.AddValue(new SpectralQuantityValue((double)l, a * BevCie.LPlanck(temperature, l)));
             }
             return spectrum;
         }
@@ -188,7 +202,7 @@ namespace At.Matus.BevMetrology
             {
                 cctTemp = EstimateCCT(Color, cctTemp - deltaT, cctTemp + deltaT, deltaT / 10);
             }
-            var colorT = CalculateColorPlanck(cctTemp);
+            ColorCoordinates colorT = CalculateColorPlanck(cctTemp);
             double distance = ChromaDistance(colorT.uPrime, colorT.vPrime, Color.uPrime, Color.vPrime);
             return new ColorTemperature(cctTemp, distance);
         }
@@ -200,7 +214,7 @@ namespace At.Matus.BevMetrology
 
             for (double T = tMin; T <= tMax; T = T + deltat)
             {
-                var colorT = SpectralQuantity.CalculateColorPlanck(T);
+                ColorCoordinates colorT = SpectralQuantity.CalculateColorPlanck(T);
                 double distance = ChromaDistance(colorT.uPrime, colorT.vPrime, color.uPrime, color.vPrime);
 
                 if (distance < distanceMin)
