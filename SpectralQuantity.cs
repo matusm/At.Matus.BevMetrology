@@ -129,7 +129,7 @@ namespace At.Matus.BevMetrology
                 var line = reader.ReadLine();
                 char[] delimiter = { ',', ';', ' ', '\t' };
                 var tokens = line.Split(delimiter, StringSplitOptions.RemoveEmptyEntries);
-                if (tokens.Length == 2)
+                if (tokens.Length >= 2)
                 {
                     double x = MyParse(tokens[0]);
                     double y = MyParse(tokens[1]);
