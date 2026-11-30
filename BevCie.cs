@@ -8,6 +8,8 @@ namespace At.Matus.BevMetrology
         private const int lowerIntegrationLimit = 360;
         private const int upperIntegrationLimit = 830;
 
+        public static double K_cd = 683.0; // lm/W
+
         /// <summary>
         /// Spectral radiance of a black body
         /// </summary>
