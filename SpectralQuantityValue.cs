@@ -6,11 +6,15 @@ namespace At.Matus.BevMetrology
     {
         public double Lambda { get; }
         public double Value { get; }
+        public double Uncertainty { get; } = 0.0;
 
-        public SpectralQuantityValue(double lambda, double value)
+        public SpectralQuantityValue(double lambda, double value) : this(lambda, value, 0.0) { }
+
+        public SpectralQuantityValue(double lambda, double value, double uncertainty)
         {
             Lambda = lambda;
             Value = value;
+            Uncertainty = uncertainty;
         }
 
         public int CompareTo(SpectralQuantityValue other) => Lambda.CompareTo(other.Lambda);
