@@ -31,6 +31,16 @@ namespace At.Matus.BevMetrology
 
         public void AddValue(double wavelength, double value, double uncertainty) => AddValue(new SpectralQuantityValue(wavelength, value, uncertainty));
 
+        public void SetUncertainties(double fixedUncertainty, double relativeUncertainty)
+        {
+            foreach (var sqv in spectralValues)
+            {
+                double fixedUncertaintySquared = fixedUncertainty * fixedUncertainty;
+                double relativeUncertaintySquared = relativeUncertainty * sqv.Value * relativeUncertainty * sqv.Value;
+                sqv.Uncertainty = Math.Sqrt(fixedUncertaintySquared + relativeUncertaintySquared);
+            }
+        }
+
         public double GetValueFor(double wavelength)
         {
             // linear interpolation between adjecent data points
@@ -103,13 +113,6 @@ namespace At.Matus.BevMetrology
 
         public void ClearAllValues() => spectralValues.Clear();
 
-        public void SetUncertainties(double fixedUncertainty, double relativeUncertainty)
-        {
-            foreach (var sqv in spectralValues)
-            {
-                sqv.Uncertainty = fixedUncertainty + relativeUncertainty * sqv.Value;
-            }
-        }
 
 
         public static SpectralQuantity FromCieIlluminantA()
