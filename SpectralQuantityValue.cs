@@ -6,7 +6,7 @@ namespace At.Matus.BevMetrology
     {
         public double Lambda { get; }
         public double Value { get; }
-        public double Uncertainty { get; } = 0.0;
+        public double Uncertainty { get; internal set; } = 0.0;
 
         public SpectralQuantityValue(double lambda, double value) : this(lambda, value, 0.0) { }
 

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 
 namespace At.Matus.BevMetrology
@@ -104,9 +103,15 @@ namespace At.Matus.BevMetrology
 
         public void ClearAllValues() => spectralValues.Clear();
 
-        
-        
-        
+        public void SetUncertainties(double fixedUncertainty, double relativeUncertainty)
+        {
+            foreach (var sqv in spectralValues)
+            {
+                sqv.Uncertainty = fixedUncertainty + relativeUncertainty * sqv.Value;
+            }
+        }
+
+
         public static SpectralQuantity FromCieIlluminantA()
         {
             SpectralQuantity spectrum = new SpectralQuantity("CIE Illuminant A");
