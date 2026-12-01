@@ -114,26 +114,12 @@ namespace At.Matus.BevMetrology
         public void ClearAllValues() => spectralValues.Clear();
 
 
-
         public static SpectralQuantity FromCieIlluminantA()
         {
             SpectralQuantity spectrum = new SpectralQuantity("CIE Illuminant A");
             for (int l = 300; l <= 830; l++)
             {
                 spectrum.AddValue(new SpectralQuantityValue((double)l, BevCie.CieIlluminantA(l)));
-            }
-            return spectrum;
-        }
-
-        public static SpectralQuantity Multiply(SpectralQuantity x1, SpectralQuantity x2)
-        {
-            SpectralQuantity spectrum = new SpectralQuantity("x1 * x2");
-            int minWavelength = (int)Math.Max(x1.MinWavelength, x2.MinWavelength);
-            int maxWavelength = (int)Math.Min(x1.MaxWavelength, x2.MaxWavelength);
-            for (int l = minWavelength; l <= maxWavelength; l++)
-            {
-                double value = x1.GetValueFor(l) * x2.GetValueFor(l);
-                spectrum.AddValue(new SpectralQuantityValue((double)l, value));
             }
             return spectrum;
         }
