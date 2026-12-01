@@ -159,20 +159,6 @@ namespace At.Matus.BevMetrology
             return spectrum;
         }
 
-        public SpectralQuantity Randomize(double constPart, double relPart)
-        {
-            var randomizedSpectralQuantity = new SpectralQuantity($"{Name} - randomized");
-            foreach (var value in spectralValues)
-            {
-                double r1 = RandomUtil.GetUniformNoise(relPart);
-                double r2 = RandomUtil.GetUniformNoise(constPart);
-                double newValue = value.Value * (1.0 + r1) + r2;
-                if (newValue < 0) newValue = 0.0;
-                randomizedSpectralQuantity.AddValue(value.Lambda, newValue);
-            }
-            return randomizedSpectralQuantity;
-        }
-
         private double GetMinValue()
         {
             double temp = double.MaxValue;
@@ -335,6 +321,6 @@ namespace At.Matus.BevMetrology
         }
         #endregion
 
-        private readonly List<SpectralQuantityValue> spectralValues = new List<SpectralQuantityValue>();
+        internal readonly List<SpectralQuantityValue> spectralValues = new List<SpectralQuantityValue>();
     }
 }
