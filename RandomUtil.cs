@@ -6,12 +6,13 @@ namespace At.Matus.BevMetrology
     {
         private static Random rnd = new Random();
 
-        // uniformaly distributed in [-1, 1]
+        // uniformaly distributed in [-1, +1]
         public static double GetUniformNoise()
         {
             return (rnd.NextDouble() * 2.0) - 1.0;
         }
 
+        // uniformaly distributed in [-hwhm, +hwhm]
         public static double GetUniformNoise(double hwhm)
         {
             return GetUniformNoise() * hwhm;
@@ -25,9 +26,6 @@ namespace At.Matus.BevMetrology
             double r = randStdNormal * sigma;
             return r;
         }
-
-
-
 
     }
 }
