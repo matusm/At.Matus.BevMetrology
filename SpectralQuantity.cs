@@ -5,8 +5,10 @@ using System.Linq;
 
 namespace At.Matus.BevMetrology
 {
-    public class SpectralQuantity
+    public partial class SpectralQuantity
     {
+        public SpectralQuantity(string name) => Name = name.Trim();
+
         public string Name { get; private set; }
 
         public double MinWavelength => spectralValues.First().Lambda;
@@ -29,7 +31,7 @@ namespace At.Matus.BevMetrology
 
         public DistributionTemperature DistributionTemperature => CalculateTD();
 
-        public SpectralQuantity(string name) => Name = name.Trim();
+
 
         public void AddValue(SpectralQuantityValue spectralValue)
         {
@@ -120,29 +122,6 @@ namespace At.Matus.BevMetrology
             return spectrum;
         }
 
-        public static SpectralQuantity LoadFromCsv(string filename)
-        {
-            SpectralQuantity spectrum = new SpectralQuantity(Path.GetFileNameWithoutExtension(filename));
-            var reader = new StreamReader(File.OpenRead(filename));
-            while (!reader.EndOfStream)
-            {
-                var line = reader.ReadLine();
-                char[] delimiter = { ',', ';', ' ', '\t' };
-                var tokens = line.Split(delimiter, StringSplitOptions.RemoveEmptyEntries);
-                if (tokens.Length >= 2)
-                {
-                    double x = MyParse(tokens[0]);
-                    double y = MyParse(tokens[1]);
-                    if (!double.IsNaN(x) && !double.IsNaN(y))
-                    {
-                        spectrum.AddValue(new SpectralQuantityValue(x, y));
-                    }
-                }
-            }
-            reader.Close();
-            return spectrum;
-        }
-
         public SpectralQuantity Randomize(double constPart, double relPart)
         {
             var randomizedSpectralQuantity = new SpectralQuantity($"{Name} - randomized");
@@ -175,14 +154,6 @@ namespace At.Matus.BevMetrology
                 if (s.Value > temp) temp = s.Value;
             }
             return temp;
-        }
-
-        private static double MyParse(string token)
-        {
-            if (double.TryParse(token, out double value))
-                return value;
-            else
-                return double.NaN;
         }
 
         private ColorCoordinates CalculateColor()
