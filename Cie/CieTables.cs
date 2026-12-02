@@ -4,7 +4,7 @@ namespace At.Matus.BevMetrology
 {
     public static partial class BevCie
     {
-        #region private stuff
+        #region CIE Tables
         private static readonly double[] _cieX2 = new double[]
 {
 0.000129900000,

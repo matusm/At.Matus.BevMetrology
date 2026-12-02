@@ -31,13 +31,14 @@
     <Reference Include="System" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CieTables.cs" />
+    <Compile Include="Cie\CieTables.cs" />
+    <Compile Include="Cie\CieTools.cs" />
     <Compile Include="DistributionTemperature.cs" />
     <Compile Include="ColorCoordinates.cs" />
     <Compile Include="Enums.cs" />
     <Compile Include="SpectralQuantity\MonteCarlo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="BevCie.cs" />
+    <Compile Include="Cie\BevCie.cs" />
     <Compile Include="ColorTemperature.cs" />
     <Compile Include="SpectralQuantity\SpectralQuantityTools.cs" />
     <Compile Include="SpectralQuantity\SpectralQuantityValue.cs" />
