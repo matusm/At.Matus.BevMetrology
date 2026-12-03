@@ -36,6 +36,7 @@
     <Compile Include="RadiationTemperature\DistributionTemperature.cs" />
     <Compile Include="RadiationTemperature\ColorCoordinates.cs" />
     <Compile Include="RadiationTemperature\Enums.cs" />
+    <Compile Include="SpectralQuantity\SpectralQuantityColorTools.cs" />
     <Compile Include="SpectralQuantity\MonteCarlo.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Cie\BevCie.cs" />
