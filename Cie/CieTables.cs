@@ -4,6 +4,17 @@ namespace At.Matus.BevMetrology
 {
     public static partial class BevCie
     {
+        // Convert an array of values to a function that returns the value for a given wavelength
+        private static double ConvertArrayToFunction(int lambda, double[] array, int offset)
+        {
+            int index = lambda - offset;
+            if (index < 0)
+                return 0.0;
+            if (index >= array.Length)
+                return 0.0;
+            return array[index];
+        }
+
         #region CIE Tables
         private static readonly double[] _cieX2 = new double[]
 {
@@ -4355,15 +4366,7 @@ namespace At.Matus.BevMetrology
 0.065424
         };
 
-        private static double ConvertArrayToFunction(int lambda, double[] array, int offset)
-        {
-            int index = lambda - offset;
-            if (index < 0)
-                return 0.0;
-            if (index >= array.Length)
-                return 0.0;
-            return array[index];
-        }
+
         #endregion
 
         #region Method for validation
