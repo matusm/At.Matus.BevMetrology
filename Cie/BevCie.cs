@@ -4,7 +4,8 @@ namespace At.Matus.BevMetrology
 {
     public static partial class BevCie
     {
-
+        // Value of luminous efficacy
+        // photometrisches Strahlungsäquivalent
         public static double K_cd = 683.0; // lm/W
 
         // Spectral radiance of a black body
@@ -92,9 +93,28 @@ namespace At.Matus.BevMetrology
         // Reference: Rapport BIPM-2019/05
         public static double CieZ2(int wavelength) => ConvertArrayToFunction(wavelength, _cieZ2, 360);
 
+        // CIE 1964 colour-matching function, x10_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: EN ISO/CIE 11664-1:2019
         public static double CieX10(int wavelength) => ConvertArrayToFunction(wavelength, _cieX10, 360);
+
+        // CIE 1964 colour-matching function, y10_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: EN ISO/CIE 11664-1:2019
         public static double CieY10(int wavelength) => ConvertArrayToFunction(wavelength, _cieY10, 360);
+
+        // CIE 1964 colour-matching function, z10_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: EN ISO/CIE 11664-1:2019
         public static double CieZ10(int wavelength) => ConvertArrayToFunction(wavelength, _cieZ10, 360);
+
+        // Spectral luminous efficiency for 10° photopic vision
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: Rapport BIPM-2019/05
         public static double CieV10(int wavelength) => CieY10(wavelength);
 
     }
