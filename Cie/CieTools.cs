@@ -11,7 +11,7 @@ namespace At.Matus.BevMetrology
         {
             double a = Integrate(CieIlluminantA, specResponse);
             double b = Integrate(specPower, CieV);
-            double c = Integrate(CieIlluminantA, CieV); // this is a constant!
+            double c = Integrate(CieIlluminantA, CieV); // this is a constant: 10789.55755440180000
             double d = Integrate(specPower, specResponse);
             return a * b / (c * d);
         }
@@ -37,6 +37,11 @@ namespace At.Matus.BevMetrology
             return Integrate(weightedSpec);
         }
 
+        // Integrate the given function over the defined wavelength range.
+        // The integration is performed using a simple summation method,
+        // which is suitable for discrete data points.
+        // changing to decimal instead of double will be more accurate but slower,
+        // so we keep double for performance reasons.
         public static double Integrate(Func<int, double> spec)
         {
             double integral = 0.0;
@@ -47,6 +52,10 @@ namespace At.Matus.BevMetrology
             return integral;
         }
 
+        // The integration limits are defined as constants for clarity and maintainability.
+        // The lower limit is set to 360 nm, and the upper limit is set to 830 nm,
+        // which are standard ranges for visible light in colorimetry.
+        // However, A, D65 and D50 illuminants are defined in the range of 300 nm to 830 nm!
         private const int lowerIntegrationLimit = 360;
         private const int upperIntegrationLimit = 830;
 
