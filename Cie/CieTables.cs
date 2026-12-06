@@ -16,6 +16,62 @@ namespace At.Matus.BevMetrology
         }
 
         #region CIE Tables
+
+
+        private static readonly CieTable cieV = new CieTable("Spectral luminous efficiency for photopic vision",
+                                                              360,
+                                                              _cieV);
+
+        private static readonly CieTable cieVs = new CieTable("Spectral luminous efficiency for scotopic vision",
+                                                              380,
+                                                              _cieVs);
+
+        private static readonly CieTable cieX2 = new CieTable("CIE 1931 colour-matching function, x_bar",
+                                                                360,
+                                                                _cieX2);
+
+        private static readonly CieTable cieY2 = new CieTable("CIE 1931 colour-matching function, y_bar",
+                                                              360,
+                                                              _cieV);
+
+        private static readonly CieTable cieZ2 = new CieTable("CIE 1931 colour-matching function, z_bar",
+                                                              360,
+                                                              _cieZ2);
+
+        private static readonly CieTable cieX10 = new CieTable("CIE 1964 colour-matching function, x10_bar",
+                                                               360,
+                                                               _cieX10);
+
+        private static readonly CieTable cieY10 = new CieTable("CIE 1964 colour-matching function, y10_bar",
+                                                                360,
+                                                                _cieY10);
+
+        private static readonly CieTable cieZ10 = new CieTable("CIE 1964 colour-matching function, z10_bar",
+                                                                360,
+                                                                _cieZ10);
+
+        private static readonly CieTable cieV10 = new CieTable("Spectral luminous efficiency for 10° photopic vision",
+                                                                360,
+                                                                _cieY10);
+
+        private static readonly CieTable cieL41 = new CieTable("CIE 251:2023 Illuminant L41",
+                                                                360,
+                                                                _cieL41);
+
+        private static readonly CieTable cieD50 = new CieTable("CIE Illuminant L50",
+                                                                300,
+                                                                _cieD50);
+
+        private static readonly CieTable cieD65 = new CieTable("CIE Illuminant D65",
+                                                                300,
+                                                                _cieD65);
+
+        #endregion
+
+
+
+
+        #region Raw CIE Tables as arrays
         private static readonly double[] _cieX2 = new double[]
 {
 0.000129900000,
@@ -964,7 +1020,7 @@ namespace At.Matus.BevMetrology
             5.198080e-7 ,
             4.846123e-7 ,
             4.518100e-7
-        };
+        }; // =_cieY2
 
         private static readonly double[] _cieZ2 = new double[]
         {
@@ -4365,8 +4421,7 @@ namespace At.Matus.BevMetrology
 0.06739,
 0.065424
         };
-
-
+        
         #endregion
 
         #region Method for validation

@@ -31,6 +31,7 @@
     <Reference Include="System" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Cie\CieTable.cs" />
     <Compile Include="Cie\CieTables.cs" />
     <Compile Include="Cie\CieTools.cs" />
     <Compile Include="RadiationTemperature\DistributionTemperature.cs" />

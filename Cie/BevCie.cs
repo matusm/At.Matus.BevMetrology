@@ -49,73 +49,73 @@ namespace At.Matus.BevMetrology
         // wavelength: Wavelength in air, in nm
         // returns: Value for given wavelength
         // Reference: ÖNORM EN ISO/CIE 11664-2:2023
-        public static double CieIlluminantD65(int wavelength) => ConvertArrayToFunction(wavelength, _cieD65, 300);
+        public static double CieIlluminantD65(int wavelength) => cieD65.ToFunction(wavelength);
 
         // CIE Illuminant D50
         // wavelength: Wavelength in air, in nm
         // returns: Value for given wavelength
         // Reference: ÖNORM EN ISO/CIE 11664-2:2023
-        public static double CieIlluminantD50(int wavelength) => ConvertArrayToFunction(wavelength, _cieD50, 300);
+        public static double CieIlluminantD50(int wavelength) => cieD50.ToFunction(wavelength);
 
         // CIE Illuminant L41
         // wavelength: Wavelength in air, in nm
         // returns: Value for given wavelength
         // Reference: CIE 251:2023
-        public static double CieIlluminantL41(int wavelength) => ConvertArrayToFunction(wavelength, _cieL41, 360);
+        public static double CieIlluminantL41(int wavelength) => cieL41.ToFunction(wavelength);
 
         // Spectral luminous efficiency for photopic vision
         // wavelength: Wavelength in air, in nm
         // returns: Value for given wavelength
         // Reference: Rapport BIPM-2019/05
-        public static double CieV(int wavelength) => ConvertArrayToFunction(wavelength, _cieV, 360);
+        public static double CieV(int wavelength) => cieV.ToFunction(wavelength);
 
         // Spectral luminous efficiency for scotopic vision
         // wavelength: Wavelength in air, in nm
         // returns: Value for given wavelength
         // Reference: Rapport BIPM-2019/05
-        public static double CieVs(int wavelength) => ConvertArrayToFunction(wavelength, _cieVs, 380);
-
-        // CIE 1931 colour-matching function, x_bar
-        // wavelength: Wavelength in air, in nm
-        // returns: Value for given wavelength
-        // Reference: Rapport BIPM-2019/05
-        public static double CieX2(int wavelength) => ConvertArrayToFunction(wavelength, _cieX2, 360);
-
-        // CIE 1931 colour-matching function, y_bar
-        // wavelength: Wavelength in air, in nm
-        // returns: Value for given wavelength
-        // Reference: Rapport BIPM-2019/05
-        public static double CieY2(int wavelength) => CieV(wavelength);
-
-        // CIE 1931 colour-matching function, z_bar
-        // wavelength: Wavelength in air, in nm
-        // returns: Value for given wavelength
-        // Reference: Rapport BIPM-2019/05
-        public static double CieZ2(int wavelength) => ConvertArrayToFunction(wavelength, _cieZ2, 360);
-
-        // CIE 1964 colour-matching function, x10_bar
-        // wavelength: Wavelength in air, in nm
-        // returns: Value for given wavelength
-        // Reference: EN ISO/CIE 11664-1:2019
-        public static double CieX10(int wavelength) => ConvertArrayToFunction(wavelength, _cieX10, 360);
-
-        // CIE 1964 colour-matching function, y10_bar
-        // wavelength: Wavelength in air, in nm
-        // returns: Value for given wavelength
-        // Reference: EN ISO/CIE 11664-1:2019
-        public static double CieY10(int wavelength) => ConvertArrayToFunction(wavelength, _cieY10, 360);
-
-        // CIE 1964 colour-matching function, z10_bar
-        // wavelength: Wavelength in air, in nm
-        // returns: Value for given wavelength
-        // Reference: EN ISO/CIE 11664-1:2019
-        public static double CieZ10(int wavelength) => ConvertArrayToFunction(wavelength, _cieZ10, 360);
+        public static double CieVs(int wavelength) => cieVs.ToFunction(wavelength);
 
         // Spectral luminous efficiency for 10° photopic vision
         // wavelength: Wavelength in air, in nm
         // returns: Value for given wavelength
         // Reference: Rapport BIPM-2019/05
-        public static double CieV10(int wavelength) => CieY10(wavelength);
+        public static double CieV10(int wavelength) => cieV10.ToFunction(wavelength);
+
+        // CIE 1931 colour-matching function, x_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: Rapport BIPM-2019/05
+        public static double CieX2(int wavelength) => cieX2.ToFunction(wavelength);
+
+        // CIE 1931 colour-matching function, y_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: Rapport BIPM-2019/05
+        public static double CieY2(int wavelength) => cieY2.ToFunction(wavelength);
+
+        // CIE 1931 colour-matching function, z_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: Rapport BIPM-2019/05
+        public static double CieZ2(int wavelength) => cieZ2.ToFunction(wavelength);
+
+        // CIE 1964 colour-matching function, x10_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: EN ISO/CIE 11664-1:2019
+        public static double CieX10(int wavelength) => cieX10.ToFunction(wavelength);
+
+        // CIE 1964 colour-matching function, y10_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: EN ISO/CIE 11664-1:2019
+        public static double CieY10(int wavelength) => cieY10.ToFunction(wavelength);
+
+        // CIE 1964 colour-matching function, z10_bar
+        // wavelength: Wavelength in air, in nm
+        // returns: Value for given wavelength
+        // Reference: EN ISO/CIE 11664-1:2019
+        public static double CieZ10(int wavelength) => cieZ10.ToFunction(wavelength);
 
     }
 }
