@@ -4,15 +4,15 @@
     {
         public string Name { get; }
         public int MinWavelength { get; } = 0;
-        public double[] Tabulated { get; }
-        public int MaxWavelength => MinWavelength + Tabulated.Length - 1;
-        public int Length => Tabulated.Length;
+        public double[] TableValues { get; }
+        public int MaxWavelength => MinWavelength + TableValues.Length - 1;
+        public int Length => TableValues.Length;
 
-        public CieTable(string name, int minWavelength, double[] tabulated)
+        public CieTable(string name, int minWavelength, double[] tableValues)
         {
             Name = name;
             MinWavelength = minWavelength;
-            Tabulated = tabulated;
+            TableValues = tableValues;
         }
 
         // Convert an array of values to a function that returns the value for a given integer wavelength
@@ -21,15 +21,15 @@
             int index = lambda - MinWavelength;
             if (index < 0)
                 return 0.0;
-            if (index >= Tabulated.Length)
+            if (index >= TableValues.Length)
                 return 0.0;
-            return Tabulated[index];
+            return TableValues[index];
         }
 
-        public decimal SumAllValuesOfArray()
+        public decimal SumAllValuesOfTable()
         {
             decimal sum = 0.0m;
-            foreach (var value in Tabulated)
+            foreach (var value in TableValues)
                 sum += (decimal)value;
             return sum;
         }
