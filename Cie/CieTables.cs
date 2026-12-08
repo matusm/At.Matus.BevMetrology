@@ -1,22 +1,8 @@
-﻿using System;
-
-namespace At.Matus.BevMetrology
+﻿namespace At.Matus.BevMetrology
 {
     public static partial class BevCie
     {
-        // Convert an array of values to a function that returns the value for a given wavelength
-        private static double ConvertArrayToFunction(int lambda, double[] array, int offset)
-        {
-            int index = lambda - offset;
-            if (index < 0)
-                return 0.0;
-            if (index >= array.Length)
-                return 0.0;
-            return array[index];
-        }
-
         #region CIE Tables
-
 
         private static readonly CieTable cieV = new CieTable("Spectral luminous efficiency for photopic vision",
                                                               360,
@@ -67,9 +53,6 @@ namespace At.Matus.BevMetrology
                                                                 _cieD65);
 
         #endregion
-
-
-
 
         #region Raw CIE Tables as arrays
         private static readonly double[] _cieX2 = new double[]
@@ -4422,29 +4405,6 @@ namespace At.Matus.BevMetrology
 0.065424
         };
         
-        #endregion
-
-        #region Method for validation
-        private static decimal SumAllValuesOfArray(double[] tabularData)
-        {
-            decimal sum = 0.0m;
-            foreach (var value in tabularData)
-                sum += (decimal)value;
-            return sum;
-        }
-
-        public static void ValidateDataTables()
-        {
-            double[][] tables = new double[][] { _cieX2, _cieV, _cieZ2, _cieX10, _cieY10, _cieZ10, _cieVs, _cieD65, _cieD50, _cieL41 };
-            string[] tableNames = new string[] { "cieX2", "cieV", "cieZ2", "cieX10", "cieY10", "cieZ10", "cieVs", "cieD65", "cieD50", "cieL41" }; // can get out of sync!
-            Console.WriteLine("===================================================");
-            Console.WriteLine("Validation of numerical tables");
-            for (int i = 0; i < tables.Length; i++)
-            {
-                Console.WriteLine($"   table #{i,2} : {tableNames[i],7} : {SumAllValuesOfArray(tables[i]):F14}");
-            }
-            Console.WriteLine("===================================================");
-        }
         #endregion
     }
 }
